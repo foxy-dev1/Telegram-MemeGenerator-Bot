@@ -1,4 +1,7 @@
 import logging 
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 from telegram import Update
 from telegram.ext import ApplicationBuilder,ContextTypes,CommandHandler,filters,MessageHandler
 from uuid import uuid4
@@ -11,9 +14,10 @@ import requests
 import json
 import ast
 
-telegram_bot_key="your_telegram_bot_api_key"
-meme_gen_api="your_magichour_api_key"
-alcheyst_api_key="your_alchemyst_api_key" 
+load_dotenv(Path(__file__).with_name(".env"))
+telegram_bot_key = os.environ["telegram_bot_key"]
+meme_gen_api = os.environ["meme_gen_api"]
+alcheyst_api_key = os.environ["alcheyst_api_key"]
 
 MEME_TEMPLATES = [
     "Drake Hotline Bling",
